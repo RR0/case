@@ -21,7 +21,7 @@
   "scripts": {
     "prebuild": "npm install",
     "build": "vite build --mode production && npm run types",
-    "test": "node --test lib",
+    "test": "node --test \"lib/**/*.test.js\"",
     "types": "npx --yes tsc --skipLibCheck --declaration --allowJs --emitDeclarationOnly --outDir dist",
     "prepublishOnly": "npm run test && npm run build"
   },

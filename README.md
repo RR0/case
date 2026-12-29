@@ -52,16 +52,10 @@ A case (`RR0Case`) can have the following properties, all but `url` and `title` 
 
 ### People
 
-People need a catalog created with an explicit `baseUrl` (in 0.1.3, `getPeople()` fails with the default options):
-
 ```js
-import { RR0CaseCatalog, RR0Catalog } from "@rr0/case"
+import { RR0Catalog } from "@rr0/case"
 
-const catalog = new RR0Catalog({
-  cases: RR0CaseCatalog.OPTIONS_DEFAULT,
-  baseUrl: "https://rr0.org",
-  peopleDirsFile: "peopleDirs.json"
-})
+const catalog = new RR0Catalog()
 
 const files = await catalog.getPeople()
 const file = files.find(file => file.includes("/HynekJosefAllen/"))
@@ -72,9 +66,11 @@ hynek.occupations  // ["ufologist", "astronomer"]
 
 ### Another server
 
-`RR0Catalog` reads any server that publishes the same files, by changing the options above:
+`RR0Catalog` reads any server that publishes the same files, such as
+`new RR0Catalog({ baseUrl: "https://example.org" })`. All its options are optional:
 
-- `cases.baseUrl` is the address of the server;
+- `baseUrl` is the address of the server;
+- `cases.baseUrl` is the address of the server of cases, if it is another one;
 - `cases.dirsFile` is a JSON array of the directories of the cases, each holding a file named after `cases.filePath`
   (`/case.json`);
 - `peopleDirsFile` is a JSON array of the directories of the people, each holding a `people.json`.
